@@ -288,6 +288,9 @@
   .details li::before { content: "–"; content: "–" / ""; position: absolute; left: 0; color: var(--faint); }
   .details b { font-weight: 650; white-space: nowrap; }
   .stack { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 39em; }
+  /* Where a role or project can be seen: the hero's text links, set at the size of the entry's own small print. */
+  .entry-links { margin-top: 6px; gap: 0 20px; font-size: 14px; }
+  .entry-links a { text-underline-offset: 4px; }
   .coursework { margin-top: 10px; font-size: 16px; color: var(--muted); max-width: 36em; }
 
   .skills { display: grid; gap: 22px; max-width: var(--read); }
@@ -388,6 +391,10 @@
     h1 { font-size: 40px; }
     main section { padding-block: 24px 0; }
     .entry, .skills, .pool { break-inside: avoid; }
+    /* On paper a link cannot be followed, so the entry links print their addresses. */
+    .entry-links { display: block; margin-top: 4px; }
+    .entry-links a { display: block; min-height: 0; text-decoration: none; }
+    .entry-links a::after { content: attr(href); margin-left: .4em; font-weight: 400; color: var(--muted); }
   }
 </style>
 </head>
@@ -468,6 +475,9 @@
             <li>Developed explainable matching across five MSIS concentrations, achieving <b>89.7% relevance accuracy</b> on real postings; delivered training and runbooks enabling independent operation by Graduate Career Services.</li>
           </ul>
           <p class="stack">Built with Next.js, FastAPI, LangGraph, PostgreSQL/pgvector, Celery, and Redis.</p>
+          <p class="actions entry-links">
+            <a href="https://github.com/aaresoli/msis-job-agent" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </article>
 
         <article class="entry" id="amazon">
@@ -535,6 +545,10 @@
             <li>Designed a financial intelligence architecture unifying data across disparate ERPs on Snowflake with AI-assisted cleansing for <b>SOX-compliant</b> reporting; delivered a working prototype, cost-benefit analysis, and whitepaper.</li>
           </ul>
           <p class="stack">Worked with Snowflake and SAP S/4HANA.</p>
+          <p class="actions entry-links">
+            <a href="https://tmhna-dashboard.vercel.app" target="_blank" rel="noopener noreferrer">Open the prototype (synthetic data)<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://github.com/aaresoli/tmhna_dashboard" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </article>
 
         <article class="entry" id="social">
@@ -550,6 +564,9 @@
             <li>Containerized the app with Docker and set up CI running backend, frontend, and Playwright end-to-end tests.</li>
           </ul>
           <p class="stack">Built with React, TypeScript, Express, Prisma, PostgreSQL, Redis, Docker, and Playwright.</p>
+          <p class="actions entry-links">
+            <a href="https://github.com/aaresoli/odin-book" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </article>
 
       </div>
