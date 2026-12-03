@@ -95,7 +95,10 @@
     --on-crimson: #ffffff;
     --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --text: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-    --read: 700px;
+    /* Reading measure: about 70 characters of body serif per line, never past 80. */
+    --read: 640px;
+    /* Archivo's word space is narrow at text sizes ("SAP S/4HANA" closes up), so small sans text opens it slightly. */
+    --sans-space: .06em;
   }
   /* Dark follows the device unless the visitor picked a theme with the toggle (stored as data-theme). */
   @media (prefers-color-scheme: dark) {
@@ -129,16 +132,22 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font: 400 17.5px/1.62 var(--text);
+    font: 400 18px/1.62 var(--text);
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
+  p, li, dd { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; border-radius: 2px; }
+  /* The skip link moves focus to <main>; the whole page should not get a focus ring for it. */
+  main:focus { outline: none; }
   ::selection { background: var(--crimson); color: var(--on-crimson); }
   h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+  .skip-link, .site-nav, .status, .actions, .pool, h3, .when, .role, .in-lanes, .stack, .skills dt, .copy, footer {
+    word-spacing: var(--sans-space);
+  }
 
   .wrap {
     max-width: 1100px; margin: 0 auto;
@@ -203,7 +212,7 @@
     margin-top: 26px;
   }
   h1 span { display: block; }
-  .lede { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 36em; margin-top: clamp(28px, 4vw, 44px); }
+  .lede { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 34em; margin-top: clamp(28px, 4vw, 44px); }
   .actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font: 600 15px/1 var(--display); }
   .actions a {
     display: inline-flex; align-items: center; min-height: 44px;
@@ -235,7 +244,7 @@
     position: relative; z-index: 1;
     margin: var(--inset) calc(var(--inset) / 2);
     display: flex; flex-direction: column; gap: 4px;
-    padding: 12px 12px 14px; border: 1.5px solid var(--crimson); border-radius: 6px;
+    padding: 12px 11px 14px; border: 1.5px solid var(--crimson); border-radius: 6px;
     background: color-mix(in srgb, var(--crimson) 6%, var(--paper));
     text-decoration: none; overflow-wrap: break-word;
     transition: background-color .15s, color .15s;
@@ -249,7 +258,7 @@
   .node:hover, .node:focus-visible { background: var(--crimson); color: var(--on-crimson); }
   .node:hover .d, .node:hover .k, .node:focus-visible .d, .node:focus-visible .k { color: inherit; }
   @keyframes node-in { from { opacity: 0; transform: translateX(-10px); } }
-  .pool figcaption { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 60ch; }
+  .pool figcaption { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 60ch; text-wrap: balance; }
 
   /* Reading column */
   main section { padding-block: clamp(64px, 8vw, 96px) 0; scroll-margin-top: 64px; }
@@ -258,30 +267,36 @@
     line-height: 1.05; letter-spacing: -.025em; margin-bottom: 36px;
   }
   .list { display: flex; flex-direction: column; gap: 52px; max-width: var(--read); }
-  .entry { scroll-margin-top: 72px; }
+  .entry { position: relative; scroll-margin-top: 72px; }
+  /* Selecting a box in the diagram lands here; the entry takes the box's crimson edge so it is clear which one opened. */
+  .entry:target::before {
+    content: ""; position: absolute; left: -16px; top: 5px; bottom: 3px; width: 2px; border-radius: 1px;
+    background: var(--crimson); transform-origin: top;
+    animation: mark-in .4s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes mark-in { from { transform: scaleY(0); } }
   .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
   h3 { font-weight: 650; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
   .when { font: 500 14px/1.4 var(--display); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .role { font: 500 15.5px/1.45 var(--display); color: var(--muted); margin-top: 4px; }
+  .role { font: 500 15px/1.45 var(--display); color: var(--muted); margin-top: 4px; max-width: 38em; }
   .in-lanes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .in-lanes span { font: 500 12.5px/1 var(--display); color: var(--muted); background: var(--lane); padding: 6px 8px; border-radius: 4px; }
+  .in-lanes span { font: 500 13px/1 var(--display); color: var(--muted); background: var(--lane); padding: 6px 8px; border-radius: 4px; }
 
   .details { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
   .details li { position: relative; padding-left: 20px; }
-  .details li::before {
-    content: ""; position: absolute; left: 2px; top: .74em;
-    width: 8px; height: 1.5px; background: var(--faint);
-  }
+  /* The second content line gives the dash empty alt text so screen readers skip it; older browsers keep the first. */
+  .details li::before { content: "–"; content: "–" / ""; position: absolute; left: 0; color: var(--faint); }
   .details b { font-weight: 650; white-space: nowrap; }
-  .stack { margin-top: 14px; font: 400 14.5px/1.5 var(--display); color: var(--muted); }
-  .coursework { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
+  .stack { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 39em; }
+  .coursework { margin-top: 10px; font-size: 16px; color: var(--muted); max-width: 36em; }
 
   .skills { display: grid; gap: 22px; max-width: var(--read); }
   .skills dt { font: 650 16px/1.3 var(--display); }
-  .skills dd { margin-top: 6px; }
+  .skills dd { margin-top: 6px; text-wrap: balance; }
 
+  /* Sized so the whole address stays on one line down to 320px wide; if it ever must break, it breaks at the @. */
   .contact-email {
-    font: 700 clamp(26px, 5.4vw, 56px)/1.05 var(--display); font-stretch: 112%; letter-spacing: -.025em;
+    font: 700 clamp(17px, 5.7vw, 56px)/1.05 var(--display); font-stretch: 112%; letter-spacing: -.025em;
     font-style: normal; overflow-wrap: anywhere;
   }
   .contact-email a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; text-decoration-color: var(--rule); }
@@ -301,7 +316,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .node { animation: none; }
+    .node, .entry:target::before { animation: none; }
   }
 
   /* Below 1000px the diagram turns so time runs down the page and the lanes become columns. */
@@ -319,7 +334,7 @@
       border-bottom: 0; border-right: 1.5px solid var(--rule); font-size: 12px;
     }
     .year.first { margin-top: var(--inset); }
-    .node, .lanes-grid > .node:last-child { margin: calc(var(--inset) / 2) var(--inset); padding: 9px 9px 11px; gap: 3px; }
+    .node, .lanes-grid > .node:last-child { margin: calc(var(--inset) / 2) var(--inset); padding: 9px 8px 11px; gap: 3px; }
     .node { hyphens: auto; -webkit-hyphens: auto; }
     .lanes-grid > .node:nth-of-type(1) { margin-top: var(--inset); }
     .lanes-grid > .node:last-child { margin-bottom: var(--inset); }
@@ -331,11 +346,12 @@
   }
 
   @media (max-width: 720px) {
-    body { font-size: 16.5px; }
+    body { font-size: 17px; }
     .wrap {
       padding-left: max(16px, env(safe-area-inset-left, 0px));
       padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
+    .entry:target::before { left: -9px; }
     .site-nav ul { gap: 14px; }
     .site-nav ul .hide-sm { display: none; }
     .mark { font-size: 15px; font-stretch: 105%; }
@@ -349,7 +365,9 @@
     .site-nav .wrap > ul { margin-left: 0; gap: 18px; }
     .theme-toggle { margin-left: auto; }
     .lanes-grid { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); column-gap: 3px; }
-    .node, .lanes-grid > .node:last-child { padding: 8px 7px 10px; margin-left: 3px; margin-right: 3px; }
+    /* Condensed so the four digits stay inside the 30px axis column instead of crossing its rule. */
+    .year, .year.first { font-stretch: 75%; }
+    .node, .lanes-grid > .node:last-child { padding: 8px 6px 10px; margin-left: 3px; margin-right: 3px; }
     .node strong, .node .k, .node .d { font-stretch: 78%; }
     .node strong { font-size: 14px; }
     .node .k { font-size: 12.5px; }
@@ -363,7 +381,7 @@
     @page { margin: .55in; }
     :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #000; --muted: #333; --faint: #555; --rule: #bbb; --lane: #f1f1f1; --crimson: #800000; --on-crimson: #fff; }
     body { font-size: 10.5pt; }
-    .site-nav, .skip-link, .copy, .hero .actions, .theme-toggle { display: none !important; }
+    .site-nav, .skip-link, .copy, .hero .actions, .theme-toggle, .entry:target::before { display: none !important; }
     .node { animation: none; }
     .wrap { max-width: none; padding: 0; }
     .hero { padding-block: 0; }
@@ -399,7 +417,7 @@
   <header class="hero wrap">
     <p class="status">Open to full-time roles starting January 2027</p>
     <h1><span>Aashish Reddy</span><span>Solipuram</span></h1>
-    <p class="lede">I build software where enterprise systems, cloud, and applied AI meet. I was a software development engineer on Amazon’s payment services, and I finish my M.S. in Information Systems at Indiana University’s Kelley School of Business in December 2026.</p>
+    <p class="lede">I build software where enterprise systems, cloud, and applied AI meet. I&nbsp;was a software development engineer on Amazon’s payment services, and I&nbsp;finish my M.S. in Information Systems at Indiana University’s Kelley School of Business in December 2026.</p>
     <div class="actions">
       <a href="mailto:aashishreddy792@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/aashishreddy7" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
@@ -418,7 +436,7 @@
         <div class="year last" style="--along: 5 / 8; --across: 1" aria-hidden="true">2026</div>
 
         <div class="lane-name" style="--along: 1; --across: 2" aria-hidden="true">Enterprise systems</div>
-        <div class="lane-name" style="--along: 1; --across: 3" aria-hidden="true">Software &amp; cloud</div>
+        <div class="lane-name" style="--along: 1; --across: 3" aria-hidden="true">Software &amp;&nbsp;cloud</div>
         <div class="lane-name" style="--along: 1; --across: 4" aria-hidden="true">Applied AI</div>
 
         <a class="node" href="#amazon" style="--along: 2; --across: 3; --i: 0" aria-label="Amazon, payment services engineering, July to December 2023. Software and cloud."><span class="d">Jul – Dec<span class="y"> 2023</span></span><strong>Amazon</strong><span class="k">Payment services engineering</span></a>
@@ -585,7 +603,7 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <address class="contact-email"><a href="mailto:aashishreddy792@gmail.com" id="email-link">aashishreddy792@gmail.com</a></address>
+      <address class="contact-email"><a href="mailto:aashishreddy792@gmail.com" id="email-link">aashishreddy792<wbr>@gmail.com</a></address>
       <div class="contact-row">
         <button type="button" class="copy" id="copy-email">Copy email address</button>
         <p>I’m looking for software engineering, enterprise systems, and technology consulting roles starting in early 2027.</p>
