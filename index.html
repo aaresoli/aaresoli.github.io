@@ -375,6 +375,8 @@
     .node strong { font-size: 14px; }
     .node .k { font-size: 12.5px; }
     .lane-name { font-stretch: 85%; }
+    /* Four links do not fit one line on a phone; two even rows read better than three and a stray one. */
+    .hero .actions { display: grid; grid-template-columns: repeat(2, max-content); }
   }
   @media (max-width: 360px) {
     .site-nav ul { gap: 12px; }
@@ -384,7 +386,7 @@
     @page { margin: .55in; }
     :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #000; --muted: #333; --faint: #555; --rule: #bbb; --lane: #f1f1f1; --crimson: #800000; --on-crimson: #fff; }
     body { font-size: 10.5pt; }
-    .site-nav, .skip-link, .copy, .hero .actions, .theme-toggle, .entry:target::before { display: none !important; }
+    .site-nav, .skip-link, .copy, .hero .actions, .resume-link, .theme-toggle, .entry:target::before { display: none !important; }
     .node { animation: none; }
     .wrap { max-width: none; padding: 0; }
     .hero { padding-block: 0; }
@@ -427,6 +429,7 @@
     <p class="lede">I build software where enterprise systems, cloud, and applied AI meet. I&nbsp;was a software development engineer on Amazon’s payment services, and I&nbsp;finish my M.S. in Information Systems at Indiana University’s Kelley School of Business in December 2026.</p>
     <div class="actions">
       <a href="mailto:aashishreddy792@gmail.com">Email me</a>
+      <a href="Solipuram_Aashish_Resume.pdf" download type="application/pdf">Download résumé<span class="sr-only"> (PDF)</span></a>
       <a href="https://www.linkedin.com/in/aashishreddy7" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       <a href="https://github.com/aaresoli" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -626,6 +629,7 @@
         <p>I’m looking for software engineering, enterprise systems, and technology consulting roles starting in early 2027.</p>
       </div>
       <div class="actions">
+        <a href="Solipuram_Aashish_Resume.pdf" download type="application/pdf" class="resume-link">Download résumé<span class="sr-only"> (PDF)</span></a>
         <a href="https://www.linkedin.com/in/aashishreddy7" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         <a href="https://github.com/aaresoli" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
