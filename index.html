@@ -349,6 +349,22 @@
     @keyframes node-in { from { opacity: 0; transform: translateY(-8px); } }
   }
 
+  /* While the diagram runs left to right, the reading column starts on the edge of its first box,
+     and each entry's dates (and each skill area's name) sit in the lane-name column beside it. */
+  @media (min-width: 1101px) {
+    main { --axis: 140px; }
+    .list, .skills { max-width: calc(var(--axis) + var(--read)); }
+    .entry { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); }
+    .entry > * { grid-column: 2; }
+    .entry-head { display: contents; }
+    .entry-head h3 { grid-column: 2; grid-row: 1; align-self: baseline; }
+    .entry-head .when { grid-column: 1; grid-row: 1; align-self: baseline; padding-right: 16px; }
+    .entry:target::before { left: calc(var(--axis) - 16px); }
+    .skills > div { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); align-items: baseline; }
+    .skills dt { padding-right: 16px; }
+    .skills dd { margin-top: 0; }
+  }
+
   @media (max-width: 720px) {
     body { font-size: 17px; }
     .wrap {
@@ -610,7 +626,7 @@
           <dd>SAP S/4HANA (FI/CO, MM, PP, SD, HR), BPMN, Snowflake, Tableau, UiPath, n8n</dd>
         </div>
         <div>
-          <dt>Software &amp; cloud</dt>
+          <dt>Software &amp;&nbsp;cloud</dt>
           <dd>Python, TypeScript, Java, C++, Scala, SQL (PostgreSQL), React, Next.js, Express.js, FastAPI, Prisma, Playwright, AWS, Docker, Redis, Celery, Spark, Git</dd>
         </div>
         <div>
