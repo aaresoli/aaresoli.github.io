@@ -182,7 +182,7 @@
   }
   .site-nav ul { display: flex; gap: 24px; list-style: none; font: 500 14px/1 var(--display); }
   .site-nav ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
-  .site-nav ul a:hover { color: var(--ink); }
+  .site-nav ul a:hover, .site-nav ul a[aria-current] { color: var(--ink); }
   .site-nav .wrap > ul { margin-left: auto; }
   .theme-toggle {
     display: none; flex: none; align-items: center; justify-content: center;
@@ -665,6 +665,51 @@
     });
     if (systemDark.addEventListener) systemDark.addEventListener("change", sync);
     sync();
+  })();
+
+  /* Marks the nav link for the section being read. Without script the links simply stay as they are. */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll(".site-nav ul a"));
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var held = null, chosen = null, settle = 0, queued = false;
+    function mark(index) {
+      links.forEach(function (a, i) {
+        if (i === index) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }
+    function update() {
+      queued = false;
+      if (held !== null) return mark(held);
+      var doc = document.documentElement;
+      // At the foot of the page the last section is current even though it is too short to reach the reading line,
+      // unless a link was just used to reach a section that is still on screen there.
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        var top = chosen !== null && chosen >= 0 ? sections[chosen].getBoundingClientRect().top : -1;
+        var keep = top >= 0 && top < window.innerHeight;
+        return mark(keep ? chosen : sections.length - 1);
+      }
+      chosen = null;
+      var line = window.innerHeight * 0.3, current = -1;
+      sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) current = i; });
+      mark(current);
+    }
+    // While a click scrolls the page to an in-page target, show where it is going rather than every section it passes.
+    function release() { held = null; update(); }
+    window.addEventListener("scroll", function () {
+      if (held !== null) { clearTimeout(settle); settle = setTimeout(release, 150); }
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      var section = target && target.closest("main section");
+      held = chosen = section ? sections.indexOf(section) : -1;
+      clearTimeout(settle); settle = setTimeout(release, 150);
+      update();
+    });
+    update();
   })();
 
   (function () {
