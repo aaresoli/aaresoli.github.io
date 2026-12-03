@@ -322,8 +322,9 @@
     .node, .entry:target::before { animation: none; }
   }
 
-  /* Below 1000px the diagram turns so time runs down the page and the lanes become columns. */
-  @media (max-width: 1000px) {
+  /* At 1100px and below the diagram turns so time runs down the page and the lanes become columns.
+     Any narrower and the horizontal boxes stack their names three lines deep and the lanes lose their even height. */
+  @media (max-width: 1100px) {
     .pool { --inset: 5px; }
     .lanes-grid {
       column-gap: 4px; row-gap: 0;
