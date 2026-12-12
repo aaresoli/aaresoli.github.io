@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://aaresoli.github.io/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfdff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101522" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Aashish Reddy Solipuram — Software Engineer">
 <meta property="og:description" content="Software engineer across enterprise systems, cloud, and applied AI. Former Amazon SDE; M.S. Information Systems at Indiana University Kelley, December 2026.">
 <meta property="og:type" content="profile">
@@ -28,12 +28,11 @@
 <meta name="twitter:description" content="Software engineer across enterprise systems, cloud, and applied AI. Former Amazon SDE; M.S. Information Systems at Indiana University Kelley.">
 <meta name="twitter:image" content="https://aaresoli.github.io/og.png">
 <meta name="twitter:image:alt" content="Aashish Reddy Solipuram. Software engineer across enterprise systems, cloud, and applied AI.">
-<link rel="shortcut icon" href="favicon.ico?v=3">
-<link rel="icon" href="favicon-32x32.png?v=3" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="shortcut icon" href="favicon.ico?v=4">
+<link rel="icon" href="favicon-32x32.png?v=4" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
     var d = document.documentElement;
@@ -72,57 +71,46 @@
     font-display: swap;
     src: url("assets/fonts/archivo-latin.woff2") format("woff2");
   }
-  @font-face {
-    font-family: "Source Serif 4";
-    font-style: normal;
-    font-weight: 200 900;
-    font-display: swap;
-    src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2");
-  }
-
-  /*
-    Layout: a full-width nameplate, then a BPMN-style swimlane diagram (three lanes on a time axis) as the one bold element.
-    Everything after it is a single quiet reading column; each entry carries a small lane mark that matches the diagram.
-  */
   :root {
-    --paper: #ffffff;
-    --ink: #000000;
-    --muted: #4c525a;
-    --faint: #686e77;
-    --rule: #d8dbe0;
-    --lane: #f2f3f5;
-    --crimson: #990000;
-    --on-crimson: #ffffff;
+    --paper: #fcfdff;
+    --surface: #fff;
+    --ink: #10192c;
+    --muted: #48566c;
+    --faint: #5d6a80;
+    --rule: #dfe5ef;
+    --lane: #f2f5fa;
+    --blue: #2459ed;
+    --teal: #08736a;
+    --violet: #7943d5;
     --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --text: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-    /* Reading measure: about 70 characters of body serif per line, never past 80. */
-    --read: 640px;
-    /* Archivo's word space is narrow at text sizes ("SAP S/4HANA" closes up), so small sans text opens it slightly. */
-    --sans-space: .06em;
+    --read: 700px;
   }
-  /* Dark follows the device unless the visitor picked a theme with the toggle (stored as data-theme). */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --paper: #000000;
-      --ink: #ffffff;
-      --muted: #a9b0b9;
-      --faint: #8d949e;
-      --rule: #2b3037;
-      --lane: #101216;
-      --crimson: #ff5c5a;
-      --on-crimson: #000000;
+      --paper: #101522;
+      --surface: #171e2e;
+      --ink: #f4f7ff;
+      --muted: #bdc9de;
+      --faint: #9daac1;
+      --rule: #303b52;
+      --lane: #1e273a;
+      --blue: #83aaff;
+      --teal: #54d5c7;
+      --violet: #b89aff;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --paper: #000000;
-    --ink: #ffffff;
-    --muted: #a9b0b9;
-    --faint: #8d949e;
-    --rule: #2b3037;
-    --lane: #101216;
-    --crimson: #ff5c5a;
-    --on-crimson: #000000;
+    --paper: #101522;
+    --surface: #171e2e;
+    --ink: #f4f7ff;
+    --muted: #bdc9de;
+    --faint: #9daac1;
+    --rule: #303b52;
+    --lane: #1e273a;
+    --blue: #83aaff;
+    --teal: #54d5c7;
+    --violet: #b89aff;
     color-scheme: dark;
   }
   :root[data-theme="light"] { color-scheme: light; }
@@ -132,27 +120,25 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font: 400 18px/1.62 var(--text);
-    font-optical-sizing: auto;
+    font: 400 16px/1.65 var(--display);
+    word-spacing: .04em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
   p, li, dd { text-wrap: pretty; }
-  :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
   /* The skip link moves focus to <main>; the whole page should not get a focus ring for it. */
   main:focus { outline: none; }
-  ::selection { background: var(--crimson); color: var(--on-crimson); }
-  h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
-  .skip-link, .site-nav, .status, .actions, .pool, h3, .when, .role, .in-lanes, .stack, .skills dt, .copy, footer {
-    word-spacing: var(--sans-space);
-  }
+  ::selection { background: #2459ed; color: #fff; }
+  h1, h2, h3 { text-wrap: balance; }
+  .icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
   .wrap {
-    max-width: 1100px; margin: 0 auto;
-    padding-left: max(24px, env(safe-area-inset-left, 0px));
-    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    max-width: 1200px; margin: 0 auto;
+    padding-left: max(40px, env(safe-area-inset-left, 0px));
+    padding-right: max(40px, env(safe-area-inset-right, 0px));
   }
   .skip-link {
     position: fixed; top: 10px; left: 10px; z-index: 100;
@@ -174,20 +160,20 @@
     border-bottom: 1px solid var(--rule);
     padding-top: env(safe-area-inset-top, 0px);
   }
-  .site-nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; }
+  .site-nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; min-height: 74px; }
   .mark {
     white-space: nowrap; text-decoration: none;
-    font: 700 16px/1 var(--display); font-stretch: 118%; letter-spacing: -.01em;
-    display: inline-flex; align-items: center; min-height: 44px;
+    font: 700 19px/1 var(--display); letter-spacing: -.04em;
+    display: inline-flex; align-items: center; gap: 11px; min-height: 44px;
   }
-  .site-nav ul { display: flex; gap: 24px; list-style: none; font: 500 14px/1 var(--display); }
+  .site-nav ul { display: flex; gap: 32px; list-style: none; font: 500 15px/1 var(--display); }
   .site-nav ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current] { color: var(--ink); }
+  .site-nav ul a:hover, .site-nav ul a[aria-current] { color: var(--blue); }
   .site-nav .wrap > ul { margin-left: auto; }
   .theme-toggle {
     display: none; flex: none; align-items: center; justify-content: center;
-    width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 6px;
-    background: none; color: var(--muted); cursor: pointer;
+    width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%;
+    background: var(--surface); color: var(--ink); cursor: pointer;
   }
   .js .theme-toggle { display: inline-flex; }
   .theme-toggle:hover { color: var(--ink); background: var(--lane); }
@@ -200,102 +186,146 @@
   }
 
   /* Nameplate */
-  .hero { padding-block: clamp(56px, 8vw, 104px) 0; }
-  .status { font: 500 14px/1.4 var(--display); color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .intro {
+    display: grid; grid-template-columns: 55% 45%; align-items: center;
+    padding-block: clamp(48px, 5vw, 72px) clamp(48px, 4.6vw, 68px);
+  }
+  .illustration { width: 106%; aspect-ratio: 540 / 480; margin: -10% -3%; }
+  .status { font: 500 14px/1.4 var(--display); color: var(--muted); display: flex; align-items: center; gap: 11px; padding-left: 4px; }
   .status::before {
     content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
-    background: #2f9e57;
+    background: #13b57b; box-shadow: 0 0 0 4px #16b67c20;
   }
   h1 {
-    font-weight: 800; font-stretch: 125%;
-    font-size: clamp(38px, 9.4vw, 112px); line-height: .92; letter-spacing: -.035em;
-    margin-top: 26px;
+    font-weight: 720; font-size: min(6.85vw, 82px);
+    line-height: .99; letter-spacing: -.05em; word-spacing: .035em; margin: 22px 0 0 -.045em;
   }
   h1 span { display: block; }
-  .lede { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 34em; margin-top: clamp(28px, 4vw, 44px); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font: 600 15px/1 var(--display); }
+  h1 span:last-child::after {
+    content: ""; display: inline-block; width: .15em; height: .15em;
+    background: var(--blue); border-radius: 50%; margin-left: .045em;
+  }
+  .lede { font-size: clamp(17px, 1.45vw, 19px); line-height: 1.55; max-width: 30em; margin-top: 22px; color: var(--muted); }
+  .lede strong { font-weight: 580; color: var(--ink); }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px; font: 600 15px/1 var(--display); }
   .actions a {
     display: inline-flex; align-items: center; min-height: 44px;
     text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
     text-decoration-color: var(--rule);
   }
-  .actions a:hover { text-decoration-color: var(--crimson); }
+  .actions a:hover { color: var(--blue); text-decoration-color: currentColor; }
+  .hero .actions { gap: 12px; }
+  .hero .actions a { text-decoration: none; justify-content: center; transition: background-color .15s, color .15s, border-color .15s; }
+  .actions .button {
+    gap: 9px; padding-inline: 19px; min-height: 46px; white-space: nowrap;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 9px;
+    box-shadow: 0 2px 4px #14254809;
+  }
+  .button:hover { border-color: var(--blue); }
+  .actions .primary { color: white; background: #2459ed; border-color: #2459ed; box-shadow: 0 3px 6px #2459ed22; }
+  .actions .primary:hover { color: white; background: #1746ce; border-color: #1746ce; }
+  .socials { display: flex; align-items: center; }
+  .socials::before { content: ""; height: 24px; border-left: 1px solid var(--rule); margin: 0 11px; }
+  .socials a { color: var(--muted); width: 44px; }
 
-  /* Swimlane diagram. Each element sets --along (position on the time axis) and --across (its lanes);
-     on wide screens time runs left to right, on phones it runs top to bottom. */
-  /* Every box sits the same 8px inside its lane band, so top, bottom, and side edges line up across the grid.
-     Lanes have one fixed height, and box text is always top-aligned: date, name, then what it was. */
-  .pool { margin-top: clamp(48px, 6vw, 72px); --inset: 8px; }
+  /* The timeline and compact list share one chronological set of links. */
+  .pool { border-top: 1px solid var(--rule); padding-top: 32px; }
+  .pool figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 21px; }
+  .pool h2 { font-size: 26px; margin: 0; }
+  .views { display: none; border-radius: 9px; padding: 3px; background: var(--lane); border: 1px solid var(--rule); }
+  .js .views { display: flex; }
+  .views button {
+    display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; min-height: 32px;
+    border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+    font: 550 14px/1 var(--display); cursor: pointer;
+  }
+  .views button[aria-pressed="true"] { background: var(--surface); color: var(--blue); box-shadow: 0 1px 4px #1425481a, 0 0 0 1px #14254809; }
+  .views button:hover { color: var(--blue); }
   .lanes-grid {
-    display: grid; column-gap: 0; row-gap: 6px;
-    grid-template-columns: 136px repeat(6, minmax(0, 1fr));
-    grid-template-rows: auto repeat(3, minmax(128px, auto));
+    display: grid; position: relative; background: var(--surface); overflow: hidden;
+    border: 1px solid var(--rule); border-radius: 15px;
+    box-shadow: 0 3px 12px #14254804;
   }
   .lanes-grid > * { grid-column: var(--along); grid-row: var(--across); min-width: 0; }
-  .band { background: var(--lane); border-radius: 8px; }
-  .lane-name { align-self: center; padding: 0 16px; font: 650 14px/1.25 var(--display); }
+  .lanes-grid:not(.as-list) { grid-template-columns: 16% repeat(6, minmax(0, 1fr)); grid-template-rows: 44px repeat(3, minmax(116px, auto)); }
+  .band { border-top: 1px solid var(--rule); }
+  .enterprise { --accent: var(--teal); }
+  .cloud { --accent: var(--blue); }
+  .ai { --accent: var(--violet); }
+  .lane-name { display: flex; align-items: center; gap: 10px; padding: 0 16px; font: 600 15px/1.35 var(--display); }
+  .lane-name .icon { width: 21px; height: 21px; color: var(--accent); }
   .year {
-    margin: 0 calc(var(--inset) / 2) 4px; padding-bottom: 8px; border-bottom: 1.5px solid var(--rule);
-    font: 650 13px/1 var(--display); color: var(--muted); font-variant-numeric: tabular-nums;
+    display: grid; align-items: center; padding-left: 14px; font: 600 14px/1 var(--display);
+    color: var(--muted); font-variant-numeric: tabular-nums;
   }
-  .year.first { margin-left: var(--inset); }
-  .year.last { margin-right: var(--inset); }
+  .year::before { content: ""; position: absolute; top: 0; bottom: 0; margin-left: -14px; border-left: 1px dashed var(--rule); }
+  .year.first::before { border-left-style: solid; }
   .node {
-    position: relative; z-index: 1;
-    margin: var(--inset) calc(var(--inset) / 2);
-    display: flex; flex-direction: column; gap: 4px;
-    padding: 12px 11px 14px; border: 1.5px solid var(--crimson); border-radius: 6px;
-    background: color-mix(in srgb, var(--crimson) 6%, var(--paper));
-    text-decoration: none; overflow-wrap: break-word;
-    transition: background-color .15s, color .15s;
-    animation: node-in .45s cubic-bezier(.2, .7, .2, 1) both;
-    animation-delay: calc(var(--i) * 90ms + 120ms);
+    position: relative; margin: 10px 7px; display: flex; flex-direction: column; gap: 7px;
+    padding: 14px 12px; border: 1px solid color-mix(in srgb, var(--accent) 29%, var(--surface)); border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    text-decoration: none; overflow-wrap: anywhere; transition: background-color .15s, border-color .15s;
   }
-  .lanes-grid > .node:last-child { margin-right: var(--inset); }
-  .node .d { font: 500 12px/1.2 var(--display); color: var(--muted); font-variant-numeric: tabular-nums; }
-  .node strong { font: 650 15px/1.2 var(--display); letter-spacing: -.005em; }
-  .node .k { font: 400 13px/1.3 var(--display); color: var(--muted); }
-  .node:hover, .node:focus-visible { background: var(--crimson); color: var(--on-crimson); }
-  .node:hover .d, .node:hover .k, .node:focus-visible .d, .node:focus-visible .k { color: inherit; }
-  @keyframes node-in { from { opacity: 0; transform: translateX(-10px); } }
-  .pool figcaption { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 60ch; text-wrap: balance; }
+  .node::after {
+    content: ""; position: absolute; top: 16px; right: 12px; width: 8px; height: 8px;
+    border: solid var(--accent); border-width: 1.5px 1.5px 0 0;
+    background: linear-gradient(-45deg, transparent 42%, var(--accent) 43% 55%, transparent 56%);
+  }
+  .node .d { font: 550 13px/1.2 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; padding-right: 14px; }
+  .node strong { font: 630 15px/1.22 var(--display); letter-spacing: -.015em; }
+  .node .k, .node .y { display: none; }
+  @media (min-width: 941px) {
+    .lanes-grid:not(.as-list) .multi .k { display: block; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  }
+  .node:hover, .node:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+  .as-list { display: block; }
+  .as-list > div { display: none; }
+  .as-list .node {
+    margin: 0; border: 0; border-radius: 0; padding: 20px 46px 20px 22px;
+    display: grid; grid-template-columns: 160px 1fr 1fr; align-items: center;
+  }
+  .as-list .node:not(:hover, :focus-visible) { background: transparent; }
+  .as-list .node + .node { border-top: 1px solid var(--rule); }
+  .as-list .node::after { top: calc(50% - 5px); right: 22px; }
+  .as-list .node:focus-visible { outline-offset: -3px; }
+  .as-list .node .y { display: inline; }
+  .as-list .node .k { display: block; font-size: 14px; color: var(--muted); }
 
   /* Reading column */
-  main section { padding-block: clamp(64px, 8vw, 96px) 0; scroll-margin-top: 64px; }
+  main section { padding-top: clamp(52px, 6vw, 80px); scroll-margin-top: 68px; }
+  main section .wrap::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: 40px; }
   h2 {
-    font-weight: 700; font-stretch: 115%; font-size: clamp(28px, 3.4vw, 38px);
-    line-height: 1.05; letter-spacing: -.025em; margin-bottom: 36px;
+    font-weight: 670; font-size: clamp(28px, 3vw, 34px);
+    line-height: 1.1; letter-spacing: -.04em; margin-bottom: 32px;
   }
   .list { display: flex; flex-direction: column; gap: 52px; max-width: var(--read); }
-  .entry { position: relative; scroll-margin-top: 72px; }
-  /* Selecting a box in the diagram lands here; the entry takes the box's crimson edge so it is clear which one opened. */
+  .entry { position: relative; scroll-margin-top: 108px; }
   .entry:target::before {
     content: ""; position: absolute; left: -16px; top: 5px; bottom: 3px; width: 2px; border-radius: 1px;
-    background: var(--crimson); transform-origin: top;
+    background: var(--blue); transform-origin: top;
     animation: mark-in .4s cubic-bezier(.2, .7, .2, 1) both;
   }
   @keyframes mark-in { from { transform: scaleY(0); } }
   .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
-  h3 { font-weight: 650; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+  h3 { font-weight: 650; font-size: 23px; line-height: 1.25; letter-spacing: -.025em; }
   .when { font: 500 14px/1.4 var(--display); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .role { font: 500 15px/1.45 var(--display); color: var(--muted); margin-top: 4px; max-width: 38em; }
   .in-lanes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .in-lanes span { font: 500 13px/1 var(--display); color: var(--muted); background: var(--lane); padding: 6px 8px; border-radius: 4px; }
+  .in-lanes span { font: 500 13px/1 var(--display); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); padding: 6px 9px; border-radius: 5px; }
 
   .details { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
-  .details li { position: relative; padding-left: 20px; }
+  .details li { position: relative; padding-left: 20px; color: var(--muted); }
   /* The second content line gives the dash empty alt text so screen readers skip it; older browsers keep the first. */
   .details li::before { content: "–"; content: "–" / ""; position: absolute; left: 0; color: var(--faint); }
-  .details b { font-weight: 650; white-space: nowrap; }
+  .details b { font-weight: 650; color: var(--ink); }
   .stack { margin-top: 14px; font: 400 14px/1.5 var(--display); color: var(--muted); max-width: 39em; }
-  /* Where a role or project can be seen: the hero's text links, set at the size of the entry's own small print. */
-  .entry-links { margin-top: 6px; gap: 0 20px; font-size: 14px; }
+  .entry-links { margin-top: 6px; gap: 0 20px; font-size: 14px; color: var(--blue); }
   .entry-links a { text-underline-offset: 4px; }
   .coursework { margin-top: 10px; font-size: 16px; color: var(--muted); max-width: 36em; }
 
   .skills { display: grid; gap: 22px; max-width: var(--read); }
   .skills dt { font: 650 16px/1.3 var(--display); }
-  .skills dd { margin-top: 6px; text-wrap: balance; }
+  .skills dd { margin-top: 6px; color: var(--muted); }
 
   /* Sized so the whole address stays on one line down to 320px wide; if it ever must break, it breaks at the @. */
   .contact-email {
@@ -303,7 +333,7 @@
     font-style: normal; overflow-wrap: anywhere;
   }
   .contact-email a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; text-decoration-color: var(--rule); }
-  .contact-email a:hover { text-decoration-color: var(--crimson); }
+  .contact-email a:hover { text-decoration-color: var(--blue); }
   .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; max-width: var(--read); }
   .copy {
     display: none; font: 600 14px/1 var(--display); min-height: 40px; padding: 0 14px;
@@ -319,94 +349,102 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .node, .entry:target::before { animation: none; }
+    .entry:target::before { animation: none; }
+    .node, .hero .actions a { transition: none; }
   }
 
-  /* At 1100px and below the diagram turns so time runs down the page and the lanes become columns.
-     Any narrower and the horizontal boxes stack their names three lines deep and the lanes lose their even height. */
-  @media (max-width: 1100px) {
-    .pool { --inset: 5px; }
-    .lanes-grid {
-      column-gap: 4px; row-gap: 0;
-      grid-template-columns: 38px repeat(3, minmax(0, 1fr));
-      grid-template-rows: auto repeat(6, auto);
+  @media (min-width: 960px) {
+    main section:not(.contact) .wrap {
+      display: grid; grid-template-columns: 29% minmax(0, 1fr);
     }
-    .lanes-grid > * { grid-column: var(--across); grid-row: var(--along); }
-    .lane-name { align-self: end; padding: 10px 4px; font-size: 12px; text-align: center; }
-    .year, .year.first {
-      margin: calc(var(--inset) / 2) 6px calc(var(--inset) / 2) 0; padding: 4px 0 0;
-      border-bottom: 0; border-right: 1.5px solid var(--rule); font-size: 12px;
-    }
-    .year.first { margin-top: var(--inset); }
-    .node, .lanes-grid > .node:last-child { margin: calc(var(--inset) / 2) var(--inset); padding: 9px 8px 11px; gap: 3px; }
-    .node { hyphens: auto; -webkit-hyphens: auto; }
-    .lanes-grid > .node:nth-of-type(1) { margin-top: var(--inset); }
-    .lanes-grid > .node:last-child { margin-bottom: var(--inset); }
-    .node strong { font-size: 13.5px; }
-    .node .d { font-size: 11.5px; }
-    .node .k { font-size: 12px; }
-    .node .y { display: none; }
-    @keyframes node-in { from { opacity: 0; transform: translateY(-8px); } }
+    main section .wrap::before { grid-column: 1 / -1; }
+    main section:not(.contact) h2 { position: sticky; top: 102px; align-self: start; }
   }
-
-  /* While the diagram runs left to right, the reading column starts on the edge of its first box,
-     and each entry's dates (and each skill area's name) sit in the lane-name column beside it. */
-  @media (min-width: 1101px) {
-    main { --axis: 140px; }
-    .list, .skills { max-width: calc(var(--axis) + var(--read)); }
-    .entry { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); }
-    .entry > * { grid-column: 2; }
-    .entry-head { display: contents; }
-    .entry-head h3 { grid-column: 2; grid-row: 1; align-self: baseline; }
-    .entry-head .when { grid-column: 1; grid-row: 1; align-self: baseline; padding-right: 16px; }
-    .entry:target::before { left: calc(var(--axis) - 16px); }
-    .skills > div { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); align-items: baseline; }
-    .skills dt { padding-right: 16px; }
-    .skills dd { margin-top: 0; }
-  }
-
-  @media (max-width: 720px) {
-    body { font-size: 17px; }
-    .wrap {
-      padding-left: max(16px, env(safe-area-inset-left, 0px));
-      padding-right: max(16px, env(safe-area-inset-right, 0px));
-    }
-    .entry:target::before { left: -9px; }
-    .site-nav ul { gap: 14px; }
-    .site-nav ul .hide-sm { display: none; }
-    .mark { font-size: 15px; font-stretch: 105%; }
-
-    h2 { margin-bottom: 28px; }
-    .list { gap: 44px; }
-    .entry-head { flex-direction: column; }
-  }
-  @media (max-width: 520px) {
-    .mark { display: none; }
-    .site-nav .wrap > ul { margin-left: 0; gap: 18px; }
-    .theme-toggle { margin-left: auto; }
-    .lanes-grid { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); column-gap: 3px; }
-    /* Condensed so the four digits stay inside the 30px axis column instead of crossing its rule. */
-    .year, .year.first { font-stretch: 75%; }
-    .node, .lanes-grid > .node:last-child { padding: 8px 6px 10px; margin-left: 3px; margin-right: 3px; }
-    .node strong, .node .k, .node .d { font-stretch: 78%; }
+  @media (max-width: 1080px) {
+    .site-nav ul { gap: 22px; }
+    .lane-name { padding-inline: 10px; font-size: 14px; gap: 7px; }
+    .node { padding: 12px 8px; margin-inline: 5px; }
+    .node::after { top: 14px; right: 8px; }
     .node strong { font-size: 14px; }
-    .node .k { font-size: 12.5px; }
-    .lane-name { font-stretch: 85%; }
-    /* Four links do not fit one line on a phone; two even rows read better than three and a stray one. */
-    .hero .actions { display: grid; grid-template-columns: repeat(2, max-content); }
+    .node .d { font-size: 12px; }
   }
-  @media (max-width: 360px) {
-    .site-nav ul { gap: 12px; }
+  /* On narrow screens, rotate the chart so that time runs down the page. */
+  @media (max-width: 940px) {
+    .wrap {
+      padding-left: max(22px, env(safe-area-inset-left, 0px));
+      padding-right: max(22px, env(safe-area-inset-right, 0px));
+    }
+    .site-nav .wrap { min-height: 64px; gap: 18px; }
+    .site-nav ul { gap: 16px; font-size: 14px; }
+    .hero .actions { gap: 8px; }
+    .actions .button { padding-inline: 13px; gap: 7px; }
+    .socials::before { margin-inline: 4px; }
+    .lanes-grid:not(.as-list) { grid-template-columns: 44px repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(6, auto); }
+    .lanes-grid > * { grid-column: var(--across); grid-row: var(--along); }
+    .band { border-top: 0; border-left: 1px solid var(--rule); }
+    .lane-name { padding: 12px 4px; justify-content: center; text-align: center; }
+    .year { display: block; padding: 12px 0 0; text-align: center; font-size: 12px; }
+    .year::before { left: 0; right: 0; top: auto; bottom: auto; margin: -12px 0 0; border: 0; border-top: 1px dashed var(--rule); }
+    .year.first::before { border-top-style: solid; }
+    .node { margin-block: 5px; }
+  }
+  @media (max-width: 760px) {
+    .site-nav ul .hide-sm { display: none; }
+    .intro { display: block; padding-block: 40px; }
+    h1 { font-size: min(12vw, 66px); }
+    .illustration { display: none; }
+    .pool { padding-top: 26px; }
+    .pool h2 { font-size: 22px; }
+    .as-list .node { grid-template-columns: 1fr; padding: 16px 38px 16px 16px; gap: 4px; }
+    .as-list .node strong { font-size: 16px; }
+    .as-list .node::after { right: 16px; }
+    .lane-name { flex-direction: column; font-size: 12px; }
+    .entry:target::before { left: -12px; }
+    main section .wrap::before { margin-bottom: 28px; }
+    .list { gap: 40px; }
+    .entry-head { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 580px) {
+    .mark span { display: none; }
+    .site-nav .wrap { gap: 10px; }
+    .site-nav .wrap > ul { margin: auto; }
+    .views button { padding-inline: 9px; font-size: 13px; }
+    .views .icon { display: none; }
+    .node::after { display: none; }
+    .as-list .node::after { display: block; }
+    .node { padding: 9px 5px; margin: 4px 3px; }
+    .node .d { padding: 0; }
+    .node strong { font-stretch: 86%; }
+    .as-list .node strong { font-stretch: normal; }
+  }
+  @media (max-width: 440px) {
+    .site-nav ul { font-size: 13px; gap: 12px; }
+    .theme-toggle { width: 34px; height: 34px; }
+    .actions .button { font-size: 14px; gap: 5px; padding-inline: 9px; }
+    .socials::before { display: none; }
+    .socials a { width: 36px; }
+    .pool h2 { font-size: 19px; }
+    .lanes-grid:not(.as-list) { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); }
+    .year, .lane-name, .node strong, .node .d { font-stretch: 76%; }
+    .as-list .node .d { font-stretch: normal; }
+    .status { font-size: 13px; }
+  }
+  @media (max-width: 365px) {
+    .site-nav ul { gap: 8px; }
+    .site-nav .wrap { gap: 4px; }
+    .hero .actions .button { flex: 1 0 auto; }
+    .hero .socials { flex-basis: 100%; }
+    .views button { padding-inline: 6px; }
   }
 
   @media print {
     @page { margin: .55in; }
-    :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #000; --muted: #333; --faint: #555; --rule: #bbb; --lane: #f1f1f1; --crimson: #800000; --on-crimson: #fff; }
+    :root, :root[data-theme] { color-scheme: light; --paper: #fff; --ink: #000; --muted: #333; --faint: #555; --rule: #bbb; --lane: #f1f1f1; }
     body { font-size: 10.5pt; }
     .site-nav, .skip-link, .copy, .hero .actions, .resume-link, .theme-toggle, .entry:target::before { display: none !important; }
-    .node { animation: none; }
+    .illustration, .pool { display: none; }
     .wrap { max-width: none; padding: 0; }
-    .hero { padding-block: 0; }
+    .intro { display: block; padding-block: 0; }
     h1 { font-size: 40px; }
     main section { padding-block: 24px 0; }
     .entry, .skills, .pool { break-inside: avoid; }
@@ -423,7 +461,10 @@
 
 <nav class="site-nav" aria-label="Primary">
   <div class="wrap">
-    <a href="#top" class="mark" aria-label="Aashish Reddy Solipuram, back to top">Aashish Solipuram</a>
+    <a href="#top" class="mark" aria-label="Aashish Reddy Solipuram, back to top">
+      <img src="favicon.svg?v=4" width="34" height="34" alt="">
+      <span>Aashish Solipuram</span>
+    </a>
     <ul>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -441,18 +482,48 @@
 <main id="main-content" tabindex="-1">
 
   <header class="hero wrap">
-    <p class="status">Open to full-time roles starting January 2027</p>
-    <h1><span>Aashish Reddy</span><span>Solipuram</span></h1>
-    <p class="lede">I build software where enterprise systems, cloud, and applied AI meet. I&nbsp;was a software development engineer on Amazon’s payment services, and I&nbsp;finish my M.S. in Information Systems at Indiana University’s Kelley School of Business in December 2026.</p>
-    <div class="actions">
-      <a href="mailto:aashishreddy792@gmail.com">Email me</a>
-      <a href="Solipuram_Aashish_Resume.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">View resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
-      <a href="https://www.linkedin.com/in/aashishreddy7" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-      <a href="https://github.com/aaresoli" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+    <div class="intro">
+      <div>
+        <p class="status">Open to full-time roles starting January 2027</p>
+        <h1><span>Aashish Reddy</span> <span>Solipuram</span></h1>
+        <p class="lede">I’m a software engineer focused on enterprise systems, cloud, and applied AI. I worked on payments at <strong>Amazon</strong> and I’m finishing my M.S. at <strong>Indiana University’s Kelley School of Business</strong>.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:aashishreddy792@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            Email me
+          </a>
+          <a class="button" href="Solipuram_Aashish_Resume.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">
+            View resume<span class="sr-only"> (PDF, opens in a new tab)</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <div class="socials">
+            <a href="https://github.com/aaresoli" target="_blank" rel="me noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+              <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11.5 11.5 0 0 1 5.8 0c2.2-1.6 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.3.7.9.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/aashishreddy7" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M2.6 1h18.8A1.6 1.6 0 0 1 23 2.6v18.8a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 21.4V2.6A1.6 1.6 0 0 1 2.6 1ZM4.3 9.3v10.4h3.3V9.3ZM6 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 6 4Zm3.7 5.3v10.4H13v-5.2c0-1.4.2-2.8 2-2.8 1.7 0 1.7 1.6 1.7 2.9v5.1H20V14c0-2.8-.6-5-3.9-5a3.5 3.5 0 0 0-3.2 1.8V9.3Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <img class="illustration" src="assets/stack.svg" alt="">
     </div>
 
     <figure class="pool">
-      <div class="lanes-grid">
+      <figcaption>
+        <h2>Work overview</h2>
+        <div class="views" role="group" aria-label="Work overview layout">
+          <button type="button" aria-pressed="true" aria-controls="work" id="timeline-view">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M8 12h11M13 19h8" stroke-width="3.5"/></svg>
+            Timeline
+          </button>
+          <button type="button" aria-pressed="false" aria-controls="work" id="list-view">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1" stroke-width="2.4"/></svg>
+            List
+          </button>
+        </div>
+      </figcaption>
+      <div class="lanes-grid" id="work">
         <div class="band" style="--along: 1 / -1; --across: 2" aria-hidden="true"></div>
         <div class="band" style="--along: 1 / -1; --across: 3" aria-hidden="true"></div>
         <div class="band" style="--along: 1 / -1; --across: 4" aria-hidden="true"></div>
@@ -462,18 +533,26 @@
         <div class="year" style="--along: 4; --across: 1" aria-hidden="true">2025</div>
         <div class="year last" style="--along: 5 / 8; --across: 1" aria-hidden="true">2026</div>
 
-        <div class="lane-name" style="--along: 1; --across: 2" aria-hidden="true">Enterprise systems</div>
-        <div class="lane-name" style="--along: 1; --across: 3" aria-hidden="true">Software &amp;&nbsp;cloud</div>
-        <div class="lane-name" style="--along: 1; --across: 4" aria-hidden="true">Applied AI</div>
+        <div class="lane-name enterprise" style="--along: 1; --across: 2" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M2 22h20M9 6h1m4 0h1M9 10h1m4 0h1M9 14h1m4 0h1M10 22v-4h4v4"/></svg>
+          Enterprise systems
+        </div>
+        <div class="lane-name cloud" style="--along: 1; --across: 3" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-.5-10 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 19Z"/></svg>
+          Software &amp;&nbsp;cloud
+        </div>
+        <div class="lane-name ai" style="--along: 1; --across: 4" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M10 3c1 7 2 8 9 9-7 1-8 2-9 9-1-7-2-8-9-9 7-1 8-2 9-9ZM19 2v5m-2.5-2.5h5M20 17v5m-2.5-2.5h5"/></svg>
+          Applied AI
+        </div>
 
-        <a class="node" href="#amazon" style="--along: 2; --across: 3; --i: 0" aria-label="Amazon, payment services engineering, July to December 2023. Software and cloud."><span class="d">Jul – Dec<span class="y"> 2023</span></span><strong>Amazon</strong><span class="k">Payment services engineering</span></a>
-        <a class="node" href="#social" style="--along: 3; --across: 3; --i: 1" aria-label="Real-time social platform, full-stack web app, July to October 2024. Software and cloud."><span class="d">Jul – Oct<span class="y"> 2024</span></span><strong>Real-time social platform</strong><span class="k">Full-stack web app</span></a>
-        <a class="node" href="#toyota" style="--along: 4; --across: 2 / 4; --i: 2" aria-label="Toyota Material Handling, IT transformation roadmap, November to December 2025. Enterprise systems, software and cloud."><span class="d">Nov – Dec<span class="y"> 2025</span></span><strong>Toyota Material Handling</strong><span class="k">IT transformation roadmap</span></a>
-        <a class="node" href="#sap" style="--along: 5; --across: 2; --i: 3" aria-label="SAP S/4HANA digital core, ERP configuration, April to May 2026. Enterprise systems."><span class="d">Apr – May<span class="y"> 2026</span></span><strong>SAP S/4HANA digital core</strong><span class="k">ERP configuration</span></a>
-        <a class="node" href="#hope" style="--along: 6; --across: 3 / 5; --i: 4" aria-label="Kelley HOPE, AI job-discovery platform, May to August 2026. Software and cloud, applied AI."><span class="d">May – Aug<span class="y"> 2026</span></span><strong>Kelley HOPE</strong><span class="k">AI job-discovery platform</span></a>
-        <a class="node" href="#marriott" style="--along: 7; --across: 4; --i: 5" aria-label="Marriott AI claim verification, Accenture capstone, August 2026 to now. Applied AI."><span class="d">Aug<span class="y"> 2026</span> – now</span><strong>Marriott claim verification</strong><span class="k">AI agent, Accenture capstone</span></a>
+        <a class="node cloud" href="#amazon" style="--along: 2; --across: 3" aria-label="Amazon, payment services engineering, July to December 2023. Software and cloud."><span class="d">Jul – Dec<span class="y"> 2023</span></span><strong>Amazon</strong><span class="k">Payment services engineering</span></a>
+        <a class="node cloud" href="#social" style="--along: 3; --across: 3" aria-label="Real-time social platform, full-stack web app, July to October 2024. Software and cloud."><span class="d">Jul – Oct<span class="y"> 2024</span></span><strong>Real-time social platform</strong><span class="k">Full-stack web app</span></a>
+        <a class="node enterprise multi" href="#toyota" style="--along: 4; --across: 2 / 4" aria-label="Toyota Material Handling, IT transformation roadmap, November to December 2025. Enterprise systems, software and cloud."><span class="d">Nov – Dec<span class="y"> 2025</span></span><strong>Toyota Material Handling</strong><span class="k">IT transformation roadmap</span></a>
+        <a class="node enterprise" href="#sap" style="--along: 5; --across: 2" aria-label="SAP S/4HANA digital core, ERP configuration, April to May 2026. Enterprise systems."><span class="d">Apr – May<span class="y"> 2026</span></span><strong>SAP S/4HANA digital core</strong><span class="k">ERP configuration</span></a>
+        <a class="node cloud multi" href="#hope" style="--along: 6; --across: 3 / 5" aria-label="Kelley HOPE, AI job-discovery platform, May to August 2026. Software and cloud, applied AI."><span class="d">May – Aug<span class="y"> 2026</span></span><strong>Kelley HOPE</strong><span class="k">AI job-discovery platform</span></a>
+        <a class="node ai" href="#marriott" style="--along: 7; --across: 4" aria-label="Marriott AI claim verification, Accenture capstone, August 2026 to now. Applied AI."><span class="d">Aug<span class="y"> 2026</span> – now</span><strong>Marriott claim verification</strong><span class="k">AI agent, Accenture capstone</span></a>
       </div>
-      <figcaption>Each box is a role or project, placed in the areas of work it covered. Select one to read about it.</figcaption>
     </figure>
   </header>
 
@@ -488,7 +567,7 @@
             <p class="when"><time datetime="2026-05">May</time> – <time datetime="2026-08">Aug 2026</time></p>
           </div>
           <p class="role">Technical Consultant, Bloomington, IN</p>
-          <p class="in-lanes"><span>Software &amp; cloud</span><span>Applied AI</span></p>
+          <p class="in-lanes"><span class="cloud">Software &amp; cloud</span><span class="ai">Applied AI</span></p>
           <ul class="details">
             <li>Led a <b>5-person team</b> as technical lead from design through handoff, architecting an AI job-discovery platform for Graduate Career Services.</li>
             <li>Built compliant pipelines to ingest, deduplicate, classify, and rank jobs from public applicant tracking system (ATS) platforms; shaped LinkedIn and Handshake sourcing through Terms of Service analysis.</li>
@@ -506,7 +585,7 @@
             <p class="when"><time datetime="2023-07">Jul</time> – <time datetime="2023-12">Dec 2023</time></p>
           </div>
           <p class="role">Software Development Engineer, Bengaluru, India</p>
-          <p class="in-lanes"><span>Software &amp; cloud</span></p>
+          <p class="in-lanes"><span class="cloud">Software &amp; cloud</span></p>
           <ul class="details">
             <li>Raised the service resilience score from <b>80 to a perfect 100</b> by designing stress and chaos tests for AWS-based payment services that exposed failure points and confirmed recovery under load.</li>
             <li>Cut daily socket exceptions from <b>30–40 to 2–3</b> by tracing recurring failures and tuning socket configurations.</li>
@@ -530,7 +609,7 @@
             <p class="when"><time datetime="2026-08">Aug 2026</time> – now</p>
           </div>
           <p class="role">Accenture capstone project</p>
-          <p class="in-lanes"><span>Applied AI</span></p>
+          <p class="in-lanes"><span class="ai">Applied AI</span></p>
           <ul class="details">
             <li>Reframed Accenture’s brief from brand-voice generation to claim verification to reduce liability risk.</li>
             <li>Engineered an AI review agent for Marriott promotional emails that verifies every price, fee, offer, and loyalty perk against an approved source valid for that hotel, region, and send, booking, and stay dates.</li>
@@ -548,7 +627,7 @@
             <p class="when"><time datetime="2026-04">Apr</time> – <time datetime="2026-05">May 2026</time></p>
           </div>
           <p class="role">Kelley academic project for a $1.15B diagnostics manufacturer</p>
-          <p class="in-lanes"><span>Enterprise systems</span></p>
+          <p class="in-lanes"><span class="enterprise">Enterprise systems</span></p>
           <ul class="details">
             <li>Configured SAP S/4HANA across US and Singapore plants and six global sales offices, covering FI/CO, MM, PP, SD, and HR with multi-currency accounting under local standards.</li>
             <li>Designed the business blueprint (enterprise structure, master data, BPMN flows), multi-level BOMs, routings, and a 3-tier PO approval strategy; demonstrated MRP at both plants and cross-border stock transfer.</li>
@@ -562,7 +641,7 @@
             <p class="when"><time datetime="2025-11">Nov</time> – <time datetime="2025-12">Dec 2025</time></p>
           </div>
           <p class="role">Kelley core project for the $7B parent of the Toyota and Raymond forklift brands</p>
-          <p class="in-lanes"><span>Enterprise systems</span><span>Software &amp; cloud</span></p>
+          <p class="in-lanes"><span class="enterprise">Enterprise systems</span><span class="cloud">Software &amp; cloud</span></p>
           <ul class="details">
             <li>Authored a multi-year transformation roadmap covering end-state architecture, Active Directory and collaboration-tool consolidation, and legacy rationalization.</li>
             <li>Designed a financial intelligence architecture unifying data across disparate ERPs on Snowflake with AI-assisted cleansing for <b>SOX-compliant</b> reporting; delivered a working prototype, cost-benefit analysis, and whitepaper.</li>
@@ -580,7 +659,7 @@
             <p class="when"><time datetime="2024-07">Jul</time> – <time datetime="2024-10">Oct 2024</time></p>
           </div>
           <p class="role">Full-stack project</p>
-          <p class="in-lanes"><span>Software &amp; cloud</span></p>
+          <p class="in-lanes"><span class="cloud">Software &amp; cloud</span></p>
           <ul class="details">
             <li>Developed a full-stack social app supporting auth, feeds, posts, replies, likes, follows, direct messages, real-time notifications, and media uploads.</li>
             <li>Implemented Redis-backed real-time updates via server-sent events (SSE), trending feeds, and rate limiting, using shared Zod contracts to keep request and response types in sync between client and server.</li>
@@ -645,7 +724,7 @@
       <h2>Contact</h2>
       <address class="contact-email"><a href="mailto:aashishreddy792@gmail.com" id="email-link">aashishreddy792<wbr>@gmail.com</a></address>
       <div class="contact-row">
-        <button type="button" class="copy" id="copy-email">Copy email address</button>
+        <button type="button" class="copy" id="copy-email" aria-live="polite">Copy email address</button>
         <p>I’m looking for software engineering, enterprise systems, and technology consulting roles.</p>
       </div>
       <div class="actions">
@@ -674,7 +753,7 @@
     function sync() {
       var t = current();
       toggle.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-      themeColor.forEach(function (m) { m.setAttribute("content", t === "dark" ? "#000000" : "#ffffff"); });
+      themeColor.forEach(function (m) { m.setAttribute("content", t === "dark" ? "#101522" : "#fcfdff"); });
     }
     toggle.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
@@ -684,6 +763,21 @@
     });
     if (systemDark.addEventListener) systemDark.addEventListener("change", sync);
     sync();
+  })();
+
+  (function () {
+    var work = document.getElementById("work");
+    var list = document.getElementById("list-view");
+    var timeline = document.getElementById("timeline-view");
+    var compact = window.matchMedia("(max-width: 760px)");
+    function setList(enabled) {
+      work.classList.toggle("as-list", enabled);
+      list.setAttribute("aria-pressed", String(enabled));
+      timeline.setAttribute("aria-pressed", String(!enabled));
+    }
+    setList(compact.matches);
+    list.addEventListener("click", function () { setList(true); });
+    timeline.addEventListener("click", function () { setList(false); });
   })();
 
   /* Marks the nav link for the section being read. Without script the links simply stay as they are. */
